@@ -1,0 +1,7 @@
+target/
+.metadata/
+.settings/
+.DS_Store
+.env
+.env.*
+!.env.example

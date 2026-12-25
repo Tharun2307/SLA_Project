@@ -30,7 +30,7 @@ export default function EmployeeDashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-10 h-10 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin" />
       </div>
     );
   }
@@ -38,52 +38,61 @@ export default function EmployeeDashboard() {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Header */}
-      <div className="glass-card p-6 neon-border-green">
-        <div className="flex items-center justify-between">
+      <div className="premium-glass p-8 border-emerald-500/20 bg-white/70 relative overflow-hidden shadow-sm">
+        {/* Glowing blob */}
+        <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/5 rounded-full filter blur-2xl pointer-events-none" />
+
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-              <LayoutDashboard size={24} className="text-emerald-400" />
+            <h1 className="text-2xl font-black text-slate-800 flex items-center gap-2 font-display">
+              <LayoutDashboard size={24} className="text-emerald-600" />
               Employee Dashboard
             </h1>
-            <p className="text-gray-400 mt-1">Manage your assigned tickets efficiently</p>
+            <p className="text-xs text-slate-500 mt-1 uppercase tracking-wider font-bold">
+              Performance rating & assigned ticket management hub
+            </p>
           </div>
-          <div className="text-right">
-            <p className="text-xs text-gray-500 uppercase tracking-wider">Personal Honor Score</p>
-            <p className="text-3xl font-bold neon-text-green">{user?.personalHonorScore || 0}</p>
+          <div className="flex items-center gap-4 bg-slate-100 border border-slate-200 px-5 py-3 rounded-2xl shadow-inner">
+            <div className="text-right">
+              <p className="text-[9px] text-slate-400 font-black uppercase tracking-widest">Personal Rating</p>
+              <p className="text-xs text-emerald-600 font-bold mt-0.5">Honor Score</p>
+            </div>
+            <div className="score-display text-4xl leading-none font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 font-display">
+              {user?.personalHonorScore || 0}
+            </div>
           </div>
         </div>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Assigned', value: stats.total, icon: ClipboardList, color: 'text-blue-400', border: 'border-blue-500/20' },
-          { label: 'Active', value: stats.active, icon: Clock, color: 'text-amber-400', border: 'border-amber-500/20' },
-          { label: 'Resolved', value: stats.resolved, icon: CheckCircle, color: 'text-emerald-400', border: 'border-emerald-500/20' },
-          { label: 'On-Time Rate', value: `${onTimeRate}%`, icon: TrendingUp, color: 'text-purple-400', border: 'border-purple-500/20' },
+          { label: 'Total Assigned', value: stats.total, icon: ClipboardList, color: 'text-blue-600', bg: 'bg-blue-500/8', border: 'border-blue-500/10' },
+          { label: 'Active Tasks', value: stats.active, icon: Clock, color: 'text-amber-600', bg: 'bg-amber-500/8', border: 'border-amber-500/10' },
+          { label: 'Resolved Tickets', value: stats.resolved, icon: CheckCircle, color: 'text-emerald-600', bg: 'bg-emerald-500/8', border: 'border-emerald-500/10' },
+          { label: 'SLA On-Time Rate', value: `${onTimeRate}%`, icon: TrendingUp, color: 'text-purple-600', bg: 'bg-purple-500/8', border: 'border-purple-500/10' },
         ].map((stat) => (
-          <div key={stat.label} className={`glass-card p-5 border ${stat.border} hover:scale-[1.02] transition-transform`}>
-            <div className="flex items-center justify-between mb-3">
-              <stat.icon size={20} className={stat.color} />
-            </div>
-            <p className="text-3xl font-bold text-white">{stat.value}</p>
-            <p className="text-xs text-gray-500 mt-1">{stat.label}</p>
+          <div key={stat.label} className={`premium-glass p-5 border bg-white/70 ${stat.border} hover:scale-[1.02] transition-all duration-300 shadow-sm`}>
+            <stat.icon size={18} className={`${stat.color} mb-3`} />
+            <p className="text-2xl font-black text-slate-800 font-display">{stat.value}</p>
+            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-1">{stat.label.split(' ')[0]}</p>
           </div>
         ))}
       </div>
 
       {/* Active Tickets Preview */}
-      <div className="glass-card p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-white">Active Assignments</h3>
-          <Link to="/employee/assigned" className="text-emerald-400 text-sm hover:text-emerald-300 flex items-center gap-1">
-            View All <ArrowRight size={14} />
+      <div className="premium-glass p-6 border-slate-200/50 bg-white/70 shadow-sm">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-base font-bold text-slate-800 font-display">Active Assigned Tasks</h3>
+          <Link to="/employee/assigned" className="text-emerald-600 text-xs font-bold hover:text-emerald-700 flex items-center gap-1 transition-colors">
+            View Work Queue <ArrowRight size={12} />
           </Link>
         </div>
+
         {tickets.filter(t => t.status !== 'RESOLVED').length === 0 ? (
-          <div className="text-center py-12 text-gray-500">
-            <Award size={40} className="mx-auto mb-3 opacity-30" />
-            <p>No active assignments. Great job! 🎉</p>
+          <div className="text-center py-12 text-slate-400 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
+            <Award size={36} className="mx-auto mb-3 opacity-40 text-slate-450 animate-float" />
+            <p className="text-xs font-semibold">Queue is completely empty. Great work! 🎉</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -93,28 +102,32 @@ export default function EmployeeDashboard() {
               const isOverdue = timeLeft <= 0;
 
               return (
-                <div key={ticket.id} className={`flex items-center gap-4 p-4 rounded-lg transition-colors ${
-                  isOverdue ? 'bg-red-500/5 border border-red-500/20' :
-                  isUrgent ? 'bg-amber-500/5 border border-amber-500/20' :
-                  'bg-white/3 hover:bg-white/5 border border-transparent'
+                <div key={ticket.id} className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border transition-all duration-300 ${
+                  isOverdue ? 'bg-red-500/5 border-red-500/15' :
+                  isUrgent ? 'bg-amber-500/5 border-amber-500/15 animate-pulse' :
+                  'bg-slate-50/50 border-slate-200/40 hover:bg-slate-50'
                 }`}>
-                  <div className={`w-3 h-3 rounded-full ${
-                    isOverdue ? 'bg-red-400 animate-pulse' :
-                    isUrgent ? 'bg-amber-400 animate-pulse' :
-                    'bg-emerald-400'
-                  }`} />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{ticket.title}</p>
-                    <p className="text-xs text-gray-500">{ticket.category} · {ticket.priority}</p>
+                  <div className="flex items-center gap-3">
+                    <div className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                      isOverdue ? 'bg-red-500' :
+                      isUrgent ? 'bg-amber-500' :
+                      'bg-emerald-500'
+                    }`} />
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-800 truncate">{ticket.title}</p>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-0.5">
+                        Category: {ticket.category} · Priority: {ticket.priority}
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <p className={`text-xs font-medium ${
-                      isOverdue ? 'text-red-400' : isUrgent ? 'text-amber-400' : 'text-gray-400'
+                  <div className="text-left sm:text-right shrink-0">
+                    <span className={`text-[10px] font-black uppercase tracking-wider ${
+                      isOverdue ? 'text-red-650' : isUrgent ? 'text-amber-650' : 'text-slate-500'
                     }`}>
-                      {isOverdue ? 'OVERDUE' :
-                       isUrgent ? `${Math.floor(timeLeft / 60000)}min left` :
-                       `${Math.floor(timeLeft / 3600000)}h left`}
-                    </p>
+                      {isOverdue ? '⚠️ SLA BREACHED' :
+                       isUrgent ? `${Math.floor(timeLeft / 60000)}m remaining` :
+                       `${Math.floor(timeLeft / 3600000)}h remaining`}
+                    </span>
                   </div>
                 </div>
               );

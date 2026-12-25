@@ -31,7 +31,7 @@ export default function UserDashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-10 h-10 border-4 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin" />
       </div>
     );
   }
@@ -39,42 +39,45 @@ export default function UserDashboard() {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Welcome Section */}
-      <div className="glass-card p-6 neon-border-cyan">
-        <div className="flex items-center justify-between">
+      <div className="premium-glass p-6 border-slate-200/50 bg-white/70 relative overflow-hidden shadow-sm">
+        {/* Decorative corner glow */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full filter blur-xl pointer-events-none" />
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-              <Zap size={24} className="text-cyan-400" />
-              Dashboard
+            <h1 className="text-2xl font-black text-slate-800 flex items-center gap-2 font-display">
+              <Zap size={24} className="text-cyan-600" />
+              User Dashboard
             </h1>
-            <p className="text-gray-400 mt-1">Track your tickets and campus issues</p>
+            <p className="text-xs text-slate-500 mt-1 font-semibold">Track raised campus tickets, SLAs, and performance rewards</p>
           </div>
           <Link
             to="/user/raise-ticket"
-            className="gradient-btn flex items-center gap-2"
+            className="premium-btn premium-btn-primary flex items-center gap-2 text-xs py-2.5 px-5"
           >
-            <Ticket size={18} />
+            <Ticket size={16} />
             Raise a Ticket
-            <ArrowRight size={16} />
+            <ArrowRight size={14} />
           </Link>
         </div>
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Tickets', value: stats.total, icon: ListTodo, color: 'text-blue-400', bg: 'bg-blue-500/10', border: 'border-blue-500/20' },
-          { label: 'Open', value: stats.open, icon: Clock, color: 'text-amber-400', bg: 'bg-amber-500/10', border: 'border-amber-500/20' },
-          { label: 'In Progress', value: stats.inProgress, icon: Zap, color: 'text-purple-400', bg: 'bg-purple-500/10', border: 'border-purple-500/20' },
-          { label: 'Resolved', value: stats.resolved, icon: CheckCircle, color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' },
+          { label: 'Total Tickets', value: stats.total, icon: ListTodo, color: 'text-blue-600', bg: 'bg-blue-500/8', border: 'border-blue-500/10' },
+          { label: 'Open Status', value: stats.open, icon: Clock, color: 'text-amber-600', bg: 'bg-amber-500/8', border: 'border-amber-500/10' },
+          { label: 'In Progress', value: stats.inProgress, icon: Zap, color: 'text-cyan-600', bg: 'bg-cyan-500/8', border: 'border-cyan-500/10' },
+          { label: 'Resolved Tickets', value: stats.resolved, icon: CheckCircle, color: 'text-emerald-600', bg: 'bg-emerald-500/8', border: 'border-emerald-500/10' },
         ].map((stat) => (
-          <div key={stat.label} className={`glass-card p-5 border ${stat.border} hover:scale-[1.02] transition-transform`}>
+          <div key={stat.label} className={`premium-glass p-5 border ${stat.border} hover:scale-[1.02] bg-white/70 transition-all duration-300 shadow-sm`}>
             <div className="flex items-center justify-between mb-3">
-              <stat.icon size={20} className={stat.color} />
-              <span className={`text-xs font-medium ${stat.color} ${stat.bg} px-2 py-1 rounded-full`}>
-                {stat.label}
+              <stat.icon size={18} className={stat.color} />
+              <span className={`text-[9px] font-bold uppercase tracking-wider ${stat.color} ${stat.bg} px-2.5 py-1 rounded-full`}>
+                {stat.label.split(' ')[0]}
               </span>
             </div>
-            <p className="text-3xl font-bold text-white">{stat.value}</p>
+            <p className="text-3xl font-black text-slate-800 font-display">{stat.value}</p>
           </div>
         ))}
       </div>
@@ -82,34 +85,37 @@ export default function UserDashboard() {
       {/* Recent Tickets + Leaderboard */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recent Tickets */}
-        <div className="lg:col-span-2 glass-card p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-white">Recent Tickets</h3>
-            <Link to="/user/my-tickets" className="text-cyan-400 text-sm hover:text-cyan-300 flex items-center gap-1">
-              View All <ArrowRight size={14} />
+        <div className="lg:col-span-2 premium-glass p-6 border-slate-200/50 bg-white/70 shadow-sm">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-base font-bold text-slate-800 font-display">Recent Raised Tickets</h3>
+            <Link to="/user/my-tickets" className="text-cyan-600 text-xs font-bold hover:text-cyan-700 flex items-center gap-1 transition-colors">
+              View All My Tickets <ArrowRight size={12} />
             </Link>
           </div>
+
           {tickets.length === 0 ? (
-            <div className="text-center py-12 text-gray-500">
-              <Ticket size={40} className="mx-auto mb-3 opacity-30" />
-              <p>No tickets yet. Raise your first ticket!</p>
+            <div className="text-center py-12 text-slate-400 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
+              <Ticket size={36} className="mx-auto mb-3 opacity-40 text-slate-400" />
+              <p className="text-xs font-semibold">No tickets yet. Create your first ticket above!</p>
             </div>
           ) : (
             <div className="space-y-3">
               {tickets.slice(0, 5).map((ticket) => (
-                <div key={ticket.id} className="flex items-center gap-4 p-3 rounded-lg bg-white/3 hover:bg-white/5 transition-colors">
-                  <div className={`w-2 h-2 rounded-full ${
-                    ticket.status === 'RESOLVED' ? 'bg-emerald-400' :
-                    ticket.status === 'IN_PROGRESS' ? 'bg-amber-400' : 'bg-blue-400'
+                <div key={ticket.id} className="flex items-center gap-4 p-4 rounded-xl bg-slate-50/50 border border-slate-200/40 hover:bg-slate-50 transition-all duration-300">
+                  <div className={`w-2.5 h-2.5 rounded-full ${
+                    ticket.status === 'RESOLVED' ? 'bg-emerald-500' :
+                    ticket.status === 'IN_PROGRESS' ? 'bg-cyan-500' : 'bg-amber-500'
                   }`} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{ticket.title}</p>
-                    <p className="text-xs text-gray-500">{ticket.category} · {new Date(ticket.createdAt).toLocaleDateString()}</p>
+                    <p className="text-xs font-bold text-slate-800 truncate">{ticket.title}</p>
+                    <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">
+                      Category: {ticket.category} · Date: {new Date(ticket.createdAt).toLocaleDateString()}
+                    </p>
                   </div>
-                  <span className={`text-xs px-2 py-1 rounded-full font-medium ${
-                    ticket.status === 'RESOLVED' ? 'bg-emerald-500/20 text-emerald-400' :
-                    ticket.status === 'IN_PROGRESS' ? 'bg-amber-500/20 text-amber-400' :
-                    'bg-blue-500/20 text-blue-400'
+                  <span className={`status-pill ${
+                    ticket.status === 'RESOLVED' ? 'status-pill-resolved' :
+                    ticket.status === 'IN_PROGRESS' ? 'status-pill-progress' :
+                    'status-pill-open'
                   }`}>
                     {ticket.status.replace('_', ' ')}
                   </span>
@@ -120,38 +126,39 @@ export default function UserDashboard() {
         </div>
 
         {/* Mini Leaderboard */}
-        <div className="glass-card p-6 neon-border-purple">
-          <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-            <Trophy size={20} className="text-amber-400" />
-            Leaderboard
-          </h3>
-          <div className="space-y-3">
-            {leaderboard.map((dept, index) => (
-              <div key={dept.id} className="flex items-center gap-3 p-3 rounded-lg bg-white/3">
-                <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm ${
-                  index === 0 ? 'bg-amber-500/20 text-amber-400' :
-                  index === 1 ? 'bg-gray-500/20 text-gray-300' :
-                  'bg-orange-500/20 text-orange-400'
-                }`}>
-                  #{index + 1}
+        <div className="premium-glass p-6 border-slate-200/50 bg-white/70 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 className="text-base font-bold text-slate-800 mb-6 flex items-center gap-2 font-display">
+              <Trophy size={18} className="text-amber-500" />
+              Department Scores
+            </h3>
+            <div className="space-y-3">
+              {leaderboard.slice(0, 3).map((dept, index) => (
+                <div key={dept.id} className="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50/50 border border-slate-200/40 hover:bg-slate-50 transition-all duration-300">
+                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs ${
+                    index === 0 ? 'bg-amber-500/10 text-amber-600' :
+                    index === 1 ? 'bg-slate-200 text-slate-600' :
+                    'bg-orange-500/10 text-orange-600'
+                  }`}>
+                    #{index + 1}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-bold text-slate-800 truncate uppercase">{dept.name}</p>
+                    <p className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Honor Rating</p>
+                  </div>
+                  <p className="text-sm font-black text-slate-700 font-display">
+                    {dept.honorScore}
+                  </p>
                 </div>
-                <div className="flex-1">
-                  <p className="text-sm font-medium text-white">{dept.name}</p>
-                  <p className="text-xs text-gray-500">Honor Score</p>
-                </div>
-                <p className={`text-lg font-bold ${
-                  index === 0 ? 'neon-text-green' : 'text-white'
-                }`}>
-                  {dept.honorScore}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
+          
           <Link
             to="/leaderboard"
-            className="block mt-4 text-center text-sm text-purple-400 hover:text-purple-300 transition-colors"
+            className="block mt-6 text-center text-xs font-bold text-indigo-600 hover:text-indigo-700 transition-colors uppercase tracking-wider"
           >
-            View Full Leaderboard →
+            View Live Standings →
           </Link>
         </div>
       </div>

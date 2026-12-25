@@ -26,7 +26,7 @@ export default function RaiseTicket() {
         particleCount: 100,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#00f5ff', '#a855f7', '#22c55e'],
+        colors: ['#06b6d4', '#8b5cf6', '#10b981'],
       });
       setTimeout(() => navigate('/user/my-tickets'), 2000);
     } catch (err) {
@@ -39,11 +39,11 @@ export default function RaiseTicket() {
   if (success) {
     return (
       <div className="flex items-center justify-center h-96 animate-score-pop">
-        <div className="text-center glass-card p-12 neon-border-green">
-          <CheckCircle size={64} className="text-emerald-400 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-white mb-2">Ticket Raised! 🎉</h2>
-          <p className="text-gray-400">Your issue has been submitted and auto-routed to the department.</p>
-          <p className="text-sm text-gray-500 mt-2">Redirecting to your tickets...</p>
+        <div className="text-center premium-glass p-12 border-emerald-500/20 bg-white/70 shadow-sm max-w-md">
+          <CheckCircle size={64} className="text-emerald-500 mx-auto mb-4" />
+          <h2 className="text-2xl font-black text-slate-800 mb-2 font-display">Ticket Raised! 🎉</h2>
+          <p className="text-xs text-slate-500 leading-relaxed">Your issue has been submitted and auto-routed to the department.</p>
+          <p className="text-xs font-bold text-slate-400 mt-4 uppercase tracking-widest animate-pulse">Redirecting to your dashboard...</p>
         </div>
       </div>
     );
@@ -51,14 +51,17 @@ export default function RaiseTicket() {
 
   return (
     <div className="max-w-2xl mx-auto animate-fade-in">
-      <div className="glass-card p-8">
-        <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-          <Ticket size={22} className="text-cyan-400" />
+      <div className="premium-glass p-8 border-slate-200/50 bg-white/70 relative overflow-hidden shadow-sm">
+        {/* Glow accent */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-500 to-indigo-500" />
+
+        <h2 className="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2 font-display">
+          <Ticket size={22} className="text-cyan-600" />
           Raise a New Ticket
         </h2>
 
         {error && (
-          <div className="mb-4 px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center gap-2 text-red-400 text-sm">
+          <div className="mb-4 px-4 py-3 rounded-xl bg-red-500/8 border border-red-500/15 flex items-center gap-2 text-red-700 text-xs font-bold animate-shake">
             <AlertCircle size={16} />
             {error}
           </div>
@@ -66,55 +69,55 @@ export default function RaiseTicket() {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Title</label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Title</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Brief description of the issue"
               required
-              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-all"
+              className="premium-input border-slate-200"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Description</label>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Provide detailed information about the issue..."
               required
               rows={4}
-              className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-all resize-none"
+              className="premium-input border-slate-200 resize-none"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Category</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 required
-                className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-all appearance-none"
+                className="premium-input border-slate-200 bg-white text-slate-800"
               >
-                <option value="" className="bg-gray-900">Select category</option>
-                <option value="IT" className="bg-gray-900">🖥️ IT (WiFi, Computers, Software)</option>
-                <option value="HOUSEKEEPING" className="bg-gray-900">🧹 Housekeeping (Cleaning, Furniture)</option>
-                <option value="ELECTRICAL" className="bg-gray-900">⚡ Electrical (Power, Lights, Fans)</option>
+                <option value="">Select category</option>
+                <option value="IT">🖥️ IT (WiFi, Computers, Software)</option>
+                <option value="HOUSEKEEPING">🧹 Housekeeping (Cleaning, Furniture)</option>
+                <option value="ELECTRICAL">⚡ Electrical (Power, Lights, Fans)</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Priority</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Priority</label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 text-white focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/30 transition-all appearance-none"
+                className="premium-input border-slate-200 bg-white text-slate-800"
               >
-                <option value="LOW" className="bg-gray-900">🟢 Low</option>
-                <option value="MEDIUM" className="bg-gray-900">🟡 Medium</option>
-                <option value="HIGH" className="bg-gray-900">🔴 High</option>
+                <option value="LOW">🟢 Low</option>
+                <option value="MEDIUM">🟡 Medium</option>
+                <option value="HIGH">🔴 High</option>
               </select>
             </div>
           </div>
@@ -122,19 +125,18 @@ export default function RaiseTicket() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-lg font-semibold text-white transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
-            style={{ background: 'linear-gradient(135deg, #00f5ff, #a855f7)' }}
+            className="w-full premium-btn premium-btn-primary mt-2"
           >
             {loading ? (
-              <>
+              <span className="flex items-center justify-center gap-2">
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                Submitting...
-              </>
+                Submitting Ticket...
+              </span>
             ) : (
-              <>
-                <Send size={18} />
+              <span className="flex items-center justify-center gap-2">
+                <Send size={16} />
                 Submit Ticket
-              </>
+              </span>
             )}
           </button>
         </form>

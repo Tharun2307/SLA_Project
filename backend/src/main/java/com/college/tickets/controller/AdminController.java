@@ -28,7 +28,7 @@ public class AdminController {
 
     @PutMapping("/users/{id}/role")
     public ResponseEntity<?> updateUserRole(@PathVariable String id,
-                                            @RequestBody Map<String, String> request) {
+            @RequestBody Map<String, String> request) {
         try {
             String role = request.get("role");
             String departmentId = request.get("departmentId");
@@ -54,5 +54,20 @@ public class AdminController {
     @GetMapping("/stats")
     public ResponseEntity<Map<String, Object>> getGlobalStats() {
         return ResponseEntity.ok(adminService.getGlobalStats());
+    }
+
+    @PostMapping("/users/register-staff")
+    public ResponseEntity<?> registerStaff(@RequestBody Map<String, String> request) {
+        try {
+            String email = request.get("email");
+            String role = request.get("role");
+            String departmentId = request.get("departmentId");
+            User user = adminService.registerStaff(email, role, departmentId);
+            return ResponseEntity.ok(user);
+        } catch (Exception e) {
+            Map<String, String> error = new HashMap<>();
+            error.put("error", e.getMessage());
+            return ResponseEntity.badRequest().body(error);
+        }
     }
 }

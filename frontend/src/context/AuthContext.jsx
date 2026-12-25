@@ -28,35 +28,41 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   const login = async (email, password) => {
-    const res = await authApi.login({ email, password });
-    const data = res.data;
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data));
-    setToken(data.token);
-    setUser({
-      id: data.userId,
-      name: data.name,
-      email: data.email,
-      role: data.role,
-      departmentId: data.departmentId,
-    });
-    return data;
+    setLoading(true);
+    try {
+      const res = await authApi.login({ email, password });
+      const data = res.data;
+      localStorage.setItem('token', data.token);
+      setToken(data.token);
+      
+      // Fetch latest user details including personalHonorScore from /me
+      const meRes = await authApi.me();
+      setUser(meRes.data);
+      localStorage.setItem('user', JSON.stringify(meRes.data));
+      return data;
+    } catch (err) {
+      setLoading(false);
+      throw err;
+    }
   };
 
   const register = async (name, email, password) => {
-    const res = await authApi.register({ name, email, password });
-    const data = res.data;
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data));
-    setToken(data.token);
-    setUser({
-      id: data.userId,
-      name: data.name,
-      email: data.email,
-      role: data.role,
-      departmentId: data.departmentId,
-    });
-    return data;
+    setLoading(true);
+    try {
+      const res = await authApi.register({ name, email, password });
+      const data = res.data;
+      localStorage.setItem('token', data.token);
+      setToken(data.token);
+      
+      // Fetch latest user details including personalHonorScore from /me
+      const meRes = await authApi.me();
+      setUser(meRes.data);
+      localStorage.setItem('user', JSON.stringify(meRes.data));
+      return data;
+    } catch (err) {
+      setLoading(false);
+      throw err;
+    }
   };
 
   const logout = () => {

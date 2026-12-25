@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { ticketApi, departmentApi } from '@/services/api';
-import { getPriorityColor, formatDate } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
 import { ClipboardList, UserPlus, CheckCircle } from 'lucide-react';
 
 export default function UnassignedTickets() {
   const { user } = useAuth();
   const [tickets, setTickets] = useState([]);
   const [employees, setEmployees] = useState([]);
-  const [departments, setDepartments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [assigning, setAssigning] = useState(null);
   const [selectedEmployee, setSelectedEmployee] = useState('');
@@ -18,7 +17,6 @@ export default function UnassignedTickets() {
     const fetchData = async () => {
       try {
         const deptRes = await departmentApi.getAll();
-        setDepartments(deptRes.data);
 
         // Find department name from user's departmentId
         const myDept = deptRes.data.find(d => d.id === user.departmentId);
@@ -58,90 +56,104 @@ export default function UnassignedTickets() {
     }
   };
 
+  const getPriorityStyle = (priority) => {
+    if (priority === 'HIGH') return 'text-rose-600 bg-rose-500/8 border border-rose-500/15 shadow-sm';
+    if (priority === 'MEDIUM') return 'text-amber-600 bg-amber-500/8 border border-amber-500/15';
+    return 'text-emerald-600 bg-emerald-500/8 border border-emerald-500/15';
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-10 h-10 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-        <ClipboardList size={24} className="text-amber-400" />
-        Unassigned Tickets
-        <span className="text-sm font-normal text-gray-500 ml-2">({tickets.length})</span>
-      </h1>
+      <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <h1 className="text-2xl font-black text-slate-800 flex items-center gap-2 font-display">
+          <ClipboardList size={24} className="text-purple-600" />
+          Unassigned Tickets
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-widest bg-slate-100 border border-slate-200 px-3 py-1 rounded-xl">
+            {tickets.length} available
+          </span>
+        </h1>
+      </div>
 
       {successMsg && (
-        <div className="px-4 py-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2 text-emerald-400 text-sm animate-slide-up">
+        <div className="px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/15 flex items-center gap-2 text-emerald-750 text-xs font-bold animate-slide-up">
           <CheckCircle size={16} />
           {successMsg}
         </div>
       )}
 
       {tickets.length === 0 ? (
-        <div className="glass-card p-12 text-center">
-          <CheckCircle size={48} className="mx-auto mb-3 text-emerald-400 opacity-30" />
-          <p className="text-gray-500">All tickets have been assigned! 🎉</p>
+        <div className="premium-glass p-12 text-center bg-white/70 border-slate-200/50 shadow-sm max-w-lg mx-auto">
+          <CheckCircle size={48} className="mx-auto mb-3 text-emerald-650" />
+          <h2 className="text-lg font-bold text-slate-800 mb-1 font-display">All Clean! 🎉</h2>
+          <p className="text-xs text-slate-500 leading-relaxed">No unassigned tickets in your department queue.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {tickets.map((ticket) => (
-            <div key={ticket.id} className="glass-card p-5">
-              <div className="flex items-start justify-between">
-                <div className="flex-1 mr-4">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-sm font-semibold text-white">{ticket.title}</h3>
-                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full border ${getPriorityColor(ticket.priority)}`}>
+            <div key={ticket.id} className="premium-glass p-6 bg-white/70 border-slate-200/50 hover:border-slate-300 transition-all duration-300 shadow-sm">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2 flex-wrap">
+                    <h3 className="text-sm font-bold text-slate-850 font-display">{ticket.title}</h3>
+                    <span className={`text-[9px] font-bold px-2 py-0.5 rounded-lg uppercase tracking-wider ${getPriorityStyle(ticket.priority)}`}>
                       {ticket.priority}
                     </span>
                   </div>
-                  <p className="text-xs text-gray-400 mb-2">{ticket.description}</p>
-                  <p className="text-xs text-gray-600">
-                    Created: {formatDate(ticket.createdAt)} · SLA Deadline: {formatDate(ticket.slaDeadline)}
-                  </p>
+                  <p className="text-xs text-slate-500 mb-3 leading-relaxed">{ticket.description}</p>
+                  <div className="flex gap-4 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+                    <span>Raised: {formatDate(ticket.createdAt)}</span>
+                    <span className="text-slate-300">•</span>
+                    <span>Deadline: {formatDate(ticket.slaDeadline)}</span>
+                  </div>
                 </div>
 
-                {assigning === ticket.id ? (
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={selectedEmployee}
-                      onChange={(e) => setSelectedEmployee(e.target.value)}
-                      className="px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-purple-500/50 appearance-none"
-                    >
-                      <option value="" className="bg-gray-900">Select employee</option>
-                      {employees.map((emp) => (
-                        <option key={emp.id} value={emp.id} className="bg-gray-900">
-                          {emp.name} ({emp.role})
-                        </option>
-                      ))}
-                    </select>
+                <div className="shrink-0 flex items-center">
+                  {assigning === ticket.id ? (
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <select
+                        value={selectedEmployee}
+                        onChange={(e) => setSelectedEmployee(e.target.value)}
+                        className="premium-input border-slate-200 bg-white text-slate-800 py-2 px-3 text-xs w-44"
+                      >
+                        <option value="">Select employee</option>
+                        {employees.map((emp) => (
+                          <option key={emp.id} value={emp.id}>
+                            {emp.name} ({emp.role.replace('_', ' ')})
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        onClick={() => handleAssign(ticket.id)}
+                        disabled={!selectedEmployee}
+                        className="premium-btn premium-btn-primary py-2 px-4 text-xs"
+                      >
+                        Assign
+                      </button>
+                      <button
+                        onClick={() => { setAssigning(null); setSelectedEmployee(''); }}
+                        className="premium-btn premium-btn-secondary py-2 px-4 text-xs border-slate-200"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  ) : (
                     <button
-                      onClick={() => handleAssign(ticket.id)}
-                      disabled={!selectedEmployee}
-                      className="px-3 py-2 rounded-lg text-white text-xs font-medium disabled:opacity-50 transition-all"
-                      style={{ background: 'linear-gradient(135deg, #a855f7, #7c3aed)' }}
+                      onClick={() => setAssigning(ticket.id)}
+                      className="premium-btn premium-btn-secondary py-2 px-4 text-xs border-slate-200 flex items-center gap-1.5 hover:border-purple-500/30 text-purple-600 font-bold shadow-sm"
                     >
-                      Assign
+                      <UserPlus size={14} />
+                      Assign Task
                     </button>
-                    <button
-                      onClick={() => { setAssigning(null); setSelectedEmployee(''); }}
-                      className="px-3 py-2 rounded-lg bg-white/5 text-gray-400 text-xs hover:bg-white/10"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    onClick={() => setAssigning(ticket.id)}
-                    className="px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs font-medium hover:bg-purple-500/20 transition-all flex items-center gap-1.5"
-                  >
-                    <UserPlus size={14} />
-                    Assign
-                  </button>
-                )}
+                  )}
+                </div>
               </div>
             </div>
           ))}

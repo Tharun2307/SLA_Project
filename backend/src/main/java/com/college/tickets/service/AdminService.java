@@ -114,4 +114,16 @@ public class AdminService {
 
         return stats;
     }
+
+    public User registerStaff(String email, String role, String departmentId) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not registered yet: " + email));
+        user.setRole(Role.valueOf(role.toUpperCase()));
+        if (departmentId != null && !departmentId.isEmpty()) {
+            user.setDepartmentId(departmentId);
+        } else {
+            user.setDepartmentId(null);
+        }
+        return userRepository.save(user);
+    }
 }

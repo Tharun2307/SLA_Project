@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { authApi } from '@/services/api';
-import { LogIn, Mail, Lock, AlertCircle, Sparkles, X, CheckCircle2 } from 'lucide-react';
+import { LogIn, Mail, Lock, AlertCircle, Ticket, X, CheckCircle2 } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -67,12 +67,9 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 shadow-lg shadow-indigo-500/20 text-white">
-            🎮
+            <Ticket size={28} />
           </div>
           <h1 className="text-3xl font-black text-slate-800 tracking-tight font-display">CampusTickets</h1>
-          <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1 flex items-center justify-center gap-1">
-            <Sparkles size={12} className="text-indigo-600" /> College Game Hub
-          </p>
         </div>
 
         {/* Login Card */}

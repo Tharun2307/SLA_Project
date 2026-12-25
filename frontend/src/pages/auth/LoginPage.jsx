@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { authApi } from '@/services/api';
-import { LogIn, Mail, Lock, AlertCircle, Ticket, X, CheckCircle2 } from 'lucide-react';
+import BrandLogo from '@/components/BrandLogo';
+import { LogIn, Mail, Lock, AlertCircle, X, CheckCircle2 } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -66,8 +67,8 @@ export default function LoginPage() {
       <div className="w-full max-w-md relative z-10 animate-slide-up">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 shadow-lg shadow-indigo-500/20 text-white">
-            <Ticket size={28} />
+          <div className="mx-auto mb-4 flex items-center justify-center">
+            <BrandLogo size={64} className="drop-shadow-lg" />
           </div>
           <h1 className="text-3xl font-black text-slate-800 tracking-tight font-display">CampusTickets</h1>
         </div>

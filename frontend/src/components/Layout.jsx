@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { authApi } from '@/services/api';
+import BrandLogo from '@/components/BrandLogo';
 import {
   LayoutDashboard, Ticket, ListTodo, Trophy, Users, Settings, Building2,
   ClipboardList, UserCog, LogOut, Menu, X, ChevronRight, Sparkles, Bell, KeyRound, AlertCircle, CheckCircle2
@@ -190,9 +191,7 @@ export default function Layout() {
 
           {/* Logo */}
           <div className="p-5 flex items-center gap-3 border-b border-slate-100 shrink-0">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-lg font-black shrink-0 bg-gradient-to-br from-indigo-500 to-cyan-500 shadow-md shadow-indigo-500/15 text-white">
-              🎮
-            </div>
+            <BrandLogo size={40} className="shrink-0 drop-shadow-sm" />
             {sidebarOpen && (
               <div className="animate-fade-in truncate">
                 <h1 className="text-sm font-black text-slate-800 tracking-tight font-display">CampusTickets</h1>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import BrandLogo from '@/components/BrandLogo';
 import { UserPlus, Mail, Lock, User, AlertCircle, Sparkles } from 'lucide-react';
 
 export default function RegisterPage() {
@@ -42,8 +43,8 @@ export default function RegisterPage() {
       <div className="w-full max-w-md relative z-10 animate-slide-up">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center text-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 shadow-lg shadow-indigo-500/20 text-white">
-            🎮
+          <div className="mx-auto mb-4 flex items-center justify-center">
+            <BrandLogo size={64} className="drop-shadow-lg" />
           </div>
           <h1 className="text-3xl font-black text-slate-800 tracking-tight font-display">Create Account</h1>
           <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1 flex items-center justify-center gap-1">
